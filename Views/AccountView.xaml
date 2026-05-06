@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BanknotopiaFirebase.Views.AccountView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BanknotopiaFirebase.ViewModels"
+    x:DataType="vm:AccountViewModel"
+    BackgroundColor="#0f1623">
+
+    <ScrollView BackgroundColor="#0f1623">
+        <VerticalStackLayout Spacing="0">
+
+            <!--  HEADER  -->
+            <Grid BackgroundColor="#131d2e">
+                <BoxView
+                    HeightRequest="3"
+                    VerticalOptions="Start"
+                    Color="#c9a84c" />
+                <VerticalStackLayout Padding="20,28,20,28" Spacing="14">
+
+                    <Label
+                        CharacterSpacing="4"
+                        FontAttributes="Bold"
+                        FontSize="9"
+                        Text="BANKNOTOPIA"
+                        TextColor="#c9a84c" />
+
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="22"
+                        HorizontalOptions="Center"
+                        Text="{Binding FullName}"
+                        TextColor="White" />
+
+                    <Label
+                        FontSize="12"
+                        HorizontalOptions="Center"
+                        Text="{Binding MemberSince}"
+                        TextColor="#4a6080" />
+
+                </VerticalStackLayout>
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="#1e2d45" />
+
+            <!--  STATS ROW  -->
+            <Grid
+                Margin="18,18,18,0"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="12">
+
+                <Border
+                    Grid.Column="0"
+                    Padding="0,20"
+                    BackgroundColor="#131d2e"
+                    Stroke="#c9a84c"
+                    StrokeShape="RoundRectangle 14"
+                    StrokeThickness="1">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="34"
+                            HorizontalOptions="Center"
+                            Text="{Binding TotalBanknotes}"
+                            TextColor="#c9a84c" />
+                        <Label
+                            CharacterSpacing="2"
+                            FontAttributes="Bold"
+                            FontSize="10"
+                            HorizontalOptions="Center"
+                            Text="BANKNOTES"
+                            TextColor="#4a6080" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    Padding="0,20"
+                    BackgroundColor="#131d2e"
+                    Stroke="#1e2d45"
+                    StrokeShape="RoundRectangle 14"
+                    StrokeThickness="1">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="34"
+                            HorizontalOptions="Center"
+                            Text="{Binding TotalCountries}"
+                            TextColor="DarkBlue" />
+                        <Label
+                            CharacterSpacing="2"
+                            FontAttributes="Bold"
+                            FontSize="10"
+                            HorizontalOptions="Center"
+                            Text="COUNTRIES"
+                            TextColor="#4a6080" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!--  INFO CARDS  -->
+            <VerticalStackLayout Padding="18,16,18,24" Spacing="10">
+
+                <HorizontalStackLayout
+                    Margin="0,0,0,6"
+                    Spacing="8"
+                    VerticalOptions="Center">
+                    <BoxView
+                        CornerRadius="2"
+                        HeightRequest="14"
+                        VerticalOptions="Center"
+                        WidthRequest="3"
+                        Color="#c9a84c" />
+                    <Label
+                        CharacterSpacing="3"
+                        FontAttributes="Bold"
+                        FontSize="10"
+                        Text="ACCOUNT INFO"
+                        TextColor="#c9a84c"
+                        VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <!--  Email  -->
+                <Border
+                    Padding="18,14"
+                    BackgroundColor="#131d2e"
+                    Stroke="#1e2d45"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="1">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Label
+                            Grid.Column="0"
+                            FontSize="20"
+                            Text="✉️"
+                            VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+                            <Label
+                                CharacterSpacing="2"
+                                FontAttributes="Bold"
+                                FontSize="10"
+                                Text="EMAIL"
+                                TextColor="#c9a84c" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="{Binding Email}"
+                                TextColor="DarkBlue" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!--  Phone  -->
+                <Border
+                    Padding="18,14"
+                    BackgroundColor="#131d2e"
+                    Stroke="#1e2d45"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="1">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Label
+                            Grid.Column="0"
+                            FontSize="20"
+                            Text="📱"
+                            VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+                            <Label
+                                CharacterSpacing="2"
+                                FontAttributes="Bold"
+                                FontSize="10"
+                                Text="PHONE"
+                                TextColor="#c9a84c" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="{Binding Phone}"
+                                TextColor="DarkBlue" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!--  Collection  -->
+                <Border
+                    Padding="18,14"
+                    BackgroundColor="#131d2e"
+                    Stroke="#1e2d45"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="1">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Label
+                            Grid.Column="0"
+                            FontSize="20"
+                            Text="💵"
+                            VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+                            <Label
+                                CharacterSpacing="2"
+                                FontAttributes="Bold"
+                                FontSize="10"
+                                Text="COLLECTION"
+                                TextColor="#c9a84c" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="{Binding CollectionSummary}"
+                                TextColor="DarkBlue" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!--  Admin Badge  -->
+                <Border
+                    Padding="18,14"
+                    BackgroundColor="#1f0f0f"
+                    IsVisible="{Binding IsAdmin}"
+                    Stroke="#4a1515"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="1">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Label
+                            Grid.Column="0"
+                            FontSize="20"
+                            Text="🛡️"
+                            VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+                            <Label
+                                CharacterSpacing="2"
+                                FontAttributes="Bold"
+                                FontSize="10"
+                                Text="ROLE"
+                                TextColor="#e05555" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="Administrator"
+                                TextColor="#e05555" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

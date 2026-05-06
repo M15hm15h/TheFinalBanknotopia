@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BanknotopiaFirebase.Views.ContactPageView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BanknotopiaFirebase.ViewModels"
+    Title="Contact Owner"
+    x:DataType="vm:ContactViewModel"
+    BackgroundColor="#0f1623">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!--  Gold accent bar + header  -->
+        <Grid Grid.Row="0" BackgroundColor="#131d2e">
+            <BoxView
+                HeightRequest="3"
+                VerticalOptions="Start"
+                Color="#c9a84c" />
+            <VerticalStackLayout Padding="20,28,20,20" Spacing="4">
+                <Label
+                    CharacterSpacing="4"
+                    FontAttributes="Bold"
+                    FontSize="9"
+                    Text="BANKNOTOPIA"
+                    TextColor="#c9a84c" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="22"
+                    Text="Contact Owner"
+                    TextColor="White" />
+                <Label
+                    FontSize="12"
+                    Text="Reach out about this banknote"
+                    TextColor="#4a6080" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <BoxView
+            Grid.Row="0"
+            HeightRequest="1"
+            VerticalOptions="End"
+            Color="#1e2d45" />
+
+        <!--  Body  -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            Padding="24,36,24,24"
+            Spacing="24"
+            VerticalOptions="Center">
+
+
+            <!--  Name  -->
+            <Label
+                FontAttributes="Bold"
+                FontSize="22"
+                HorizontalTextAlignment="Center"
+                Text="{Binding FullName}"
+                TextColor="White" />
+
+            <!--  Phone card  -->
+            <Border
+                Padding="20"
+                BackgroundColor="#131d2e"
+                Stroke="#1e2d45"
+                StrokeShape="RoundRectangle 14"
+                StrokeThickness="1">
+                <VerticalStackLayout Spacing="8">
+                    <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                        <BoxView
+                            CornerRadius="2"
+                            HeightRequest="14"
+                            VerticalOptions="Center"
+                            WidthRequest="3"
+                            Color="#c9a84c" />
+                        <Label
+                            CharacterSpacing="3"
+                            FontAttributes="Bold"
+                            FontSize="10"
+                            Text="PHONE NUMBER"
+                            TextColor="#c9a84c"
+                            VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="22"
+                        Text="{Binding Mobile}"
+                        TextColor="DarkBlue" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  Call button  -->
+            <Border
+                Padding="0"
+                BackgroundColor="#1a2235"
+                Stroke="#c9a84c"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="1">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding CallCommand}" />
+                </Border.GestureRecognizers>
+                <HorizontalStackLayout
+                    Padding="0,16"
+                    HorizontalOptions="Center"
+                    Spacing="10">
+                    <Label
+                        FontSize="20"
+                        Text="📞"
+                        VerticalOptions="Center" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="Call Now"
+                        TextColor="#c9a84c"
+                        VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

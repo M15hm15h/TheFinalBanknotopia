@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BanknotopiaFirebase.Views.SignInView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BanknotopiaFirebase.ViewModels"
+    Title="Banknotopia"
+    x:DataType="vm:SignInViewModel"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Background>
+        <SolidColorBrush Color="#1a0e00" />
+    </ContentPage.Background>
+
+    <Grid>
+
+
+        <VerticalStackLayout
+            Padding="32"
+            Spacing="16"
+            VerticalOptions="Center">
+
+            <!--  Logo area  -->
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+
+                <Label
+                    CharacterSpacing="3"
+                    FontAttributes="Bold"
+                    FontSize="26"
+                    HorizontalTextAlignment="Center"
+                    Text="BANKNOTOPIA"
+                    TextColor="#D4AF37" />
+                <Label
+                    CharacterSpacing="4"
+                    FontSize="10"
+                    HorizontalTextAlignment="Center"
+                    Text="WELCOME BACK!"
+                    TextColor="#A0845C" />
+            </VerticalStackLayout>
+
+            <!--  Gold divider  -->
+            <BoxView
+                Margin="20,4"
+                HeightRequest="1"
+                Opacity="0.4"
+                Color="#D4AF37" />
+
+            <!--  Email  -->
+            <Label
+                Margin="4,0,0,-8"
+                CharacterSpacing="2"
+                FontSize="10"
+                Text="EMAIL ADDRESS"
+                TextColor="#A0845C" />
+            <Border
+                Padding="12,10"
+                BackgroundColor="#2C1A0E"
+                Stroke="#D4AF37"
+                StrokeShape="RoundRectangle 6"
+                StrokeThickness="1">
+                <Entry
+                    FontSize="15"
+                    IsEnabled="{Binding IsNotBusy}"
+                    Keyboard="Email"
+                    PlaceholderColor="#6b5a3e"
+                    Text="{Binding UserName}"
+                    TextColor="#C8A96E" />
+            </Border>
+
+            <!--  Password  -->
+            <Label
+                Margin="4,0,0,-8"
+                CharacterSpacing="2"
+                FontSize="10"
+                Text="PASSWORD"
+                TextColor="#A0845C" />
+            <Border
+                BackgroundColor="#2C1A0E"
+                Stroke="#D4AF37"
+                StrokeShape="RoundRectangle 6"
+                StrokeThickness="1">
+                <Grid
+                    Padding="12,10"
+                    ColumnDefinitions="*,Auto"
+                    VerticalOptions="Center">
+                    <Entry
+                        BackgroundColor="Transparent"
+                        FontSize="15"
+                        IsEnabled="{Binding IsNotBusy}"
+                        IsPassword="{Binding EntryAsPassword}"
+                        Text="{Binding UserPassword}"
+                        TextColor="#C8A96E"
+                        VerticalOptions="Center" />
+                    <Button
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        Command="{Binding ShowPasswordCommand}"
+                        FontFamily="MaterialIcons"
+                        FontSize="22"
+                        Text="{Binding PassIcon}"
+                        TextColor="#D4AF37"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!--  Remember Me  -->
+            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                <CheckBox IsChecked="{Binding RememberMe}" Color="#D4AF37" />
+                <Label
+                    FontSize="13"
+                    Text="Remember me"
+                    TextColor="#A0845C"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <!--  Sign In button  -->
+            <Button
+                BackgroundColor="#D4AF37"
+                CharacterSpacing="2"
+                Command="{Binding SignInCommand}"
+                CornerRadius="6"
+                FontAttributes="Bold"
+                FontSize="16"
+                HeightRequest="50"
+                IsVisible="{Binding IsNotBusy}"
+                Text="SIGN IN"
+                TextColor="#1a0e00" />
+
+            <!--  Loading indicator  -->
+            <ActivityIndicator
+                HeightRequest="50"
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="#D4AF37" />
+
+            <!--  Error message  -->
+            <Label
+                FontSize="13"
+                HorizontalTextAlignment="Center"
+                IsVisible="{Binding SignInMessageVisible}"
+                Text="{Binding LoginMessage}"
+                TextColor="#E07070" />
+
+            <!--  Gold divider  -->
+            <BoxView
+                Margin="20,0"
+                HeightRequest="1"
+                Opacity="0.4"
+                Color="#D4AF37" />
+
+            <!--  Go to Sign Up  -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                <Label
+                    FontSize="13"
+                    Text="Don't have an account?"
+                    TextColor="#A0845C"
+                    VerticalOptions="Center" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="13"
+                    Text="Sign Up"
+                    TextColor="#D4AF37"
+                    TextDecorations="Underline"
+                    VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToSignUpCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BanknotopiaFirebase.Views.UsersListView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:BanknotopiaFirebase.Models"
+    xmlns:vm="clr-namespace:BanknotopiaFirebase.ViewModels"
+    Title="Manage Users"
+    x:DataType="vm:UsersListViewModel"
+    BackgroundColor="#0f1623">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!--  HEADER  -->
+        <Grid Grid.Row="0" BackgroundColor="#131d2e">
+            <BoxView
+                HeightRequest="3"
+                VerticalOptions="Start"
+                Color="#c9a84c" />
+            <VerticalStackLayout Padding="20,28,20,20" Spacing="14">
+
+                <Label
+                    CharacterSpacing="4"
+                    FontAttributes="Bold"
+                    FontSize="9"
+                    Text="BANKNOTOPIA"
+                    TextColor="#c9a84c" />
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="22"
+                    Text="Manage Users"
+                    TextColor="White" />
+
+                <Label
+                    FontSize="12"
+                    Text="View, promote, or remove users"
+                    TextColor="#4a6080" />
+
+                <!--  Search bar  -->
+                <Border
+                    Padding="14,4"
+                    BackgroundColor="#0f1623"
+                    Stroke="#1e2d45"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1">
+                    <SearchBar
+                        BackgroundColor="Transparent"
+                        CancelButtonColor="#c9a84c"
+                        Placeholder="Search by name or email…"
+                        PlaceholderColor="#3a5068"
+                        Text="{Binding SearchText}"
+                        TextColor="DarkBlue" />
+                </Border>
+
+            </VerticalStackLayout>
+        </Grid>
+
+        <BoxView
+            Grid.Row="0"
+            HeightRequest="1"
+            VerticalOptions="End"
+            Color="#1e2d45" />
+
+        <!--  LOADING  -->
+        <ActivityIndicator
+            Grid.Row="1"
+            Margin="0,20"
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}"
+            Color="#c9a84c" />
+
+        <!--  EMPTY STATE  -->
+        <VerticalStackLayout
+            Grid.Row="2"
+            HorizontalOptions="Center"
+            IsVisible="{Binding IsEmpty}"
+            Spacing="12"
+            VerticalOptions="Center">
+            <Label
+                FontSize="52"
+                HorizontalOptions="Center"
+                Text="👥" />
+            <Label
+                CharacterSpacing="1"
+                FontAttributes="Bold"
+                FontSize="16"
+                HorizontalOptions="Center"
+                Text="NO USERS FOUND"
+                TextColor="#c9a84c" />
+            <Label
+                FontSize="13"
+                HorizontalOptions="Center"
+                Text="Try a different search"
+                TextColor="#2e4060" />
+        </VerticalStackLayout>
+
+        <!--  USERS LIST  -->
+        <CollectionView
+            Grid.Row="2"
+            BackgroundColor="#0f1623"
+            IsVisible="{Binding HasUsers}"
+            ItemsSource="{Binding Users}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:User">
+                    <Border
+                        Margin="14,8"
+                        Padding="0"
+                        BackgroundColor="#131d2e"
+                        Stroke="#1e2d45"
+                        StrokeShape="RoundRectangle 14"
+                        StrokeThickness="1">
+                        <VerticalStackLayout Spacing="0">
+
+                            <!--  User info  -->
+                            <Grid Padding="16,16,16,14" ColumnDefinitions="*,Auto">
+
+                                <VerticalStackLayout Grid.Column="0" Spacing="5">
+
+                                    <!--  Name  -->
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="16"
+                                        TextColor="DarkBlue">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding FirstName}" />
+                                                <Span Text=" " />
+                                                <Span Text="{Binding LastName}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <Label
+                                        FontSize="12"
+                                        Text="{Binding UserEmail}"
+                                        TextColor="#4a6080" />
+
+                                    <Label
+                                        FontSize="12"
+                                        Text="{Binding UserMobile}"
+                                        TextColor="#4a6080" />
+
+                                    <Label
+                                        FontSize="11"
+                                        Text="{Binding RegDate, StringFormat='Joined {0:MMM yyyy}'}"
+                                        TextColor="#2e4060" />
+
+                                </VerticalStackLayout>
+
+                                <!--  Admin badge  -->
+                                <Border
+                                    Grid.Column="1"
+                                    Padding="10,5"
+                                    BackgroundColor="#1f0f0f"
+                                    IsVisible="{Binding IsAdmin}"
+                                    Stroke="#4a1515"
+                                    StrokeShape="RoundRectangle 8"
+                                    StrokeThickness="1"
+                                    VerticalOptions="Start">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="11"
+                                        Text="🛡️ Admin"
+                                        TextColor="#e05555" />
+                                </Border>
+
+                            </Grid>
+
+                            <!--  Divider  -->
+                            <BoxView
+                                Margin="16,0"
+                                HeightRequest="1"
+                                Color="#1a2840" />
+
+                            <!--  Action buttons  -->
+                            <Grid
+                                Padding="12,12"
+                                ColumnDefinitions="*,*,*"
+                                ColumnSpacing="8">
+
+                                <!--  View  -->
+                                <Border
+                                    Grid.Column="0"
+                                    Padding="0"
+                                    BackgroundColor="#1a2742"
+                                    Stroke="#2a3a58"
+                                    StrokeShape="RoundRectangle 8"
+                                    StrokeThickness="1">
+                                    <Button
+                                        BackgroundColor="Transparent"
+                                        Clicked="OnViewClicked"
+                                        CommandParameter="{Binding .}"
+                                        FontAttributes="Bold"
+                                        FontSize="11"
+                                        HeightRequest="38"
+                                        Text="👁️ View"
+                                        TextColor="#8fa3c8" />
+                                </Border>
+
+                                <!--  Set Admin  -->
+                                <Border
+                                    Grid.Column="1"
+                                    Padding="0"
+                                    BackgroundColor="#1a2235"
+                                    IsVisible="{Binding IsAdmin, Converter={StaticResource InvertBoolConverter}}"
+                                    Stroke="#c9a84c"
+                                    StrokeShape="RoundRectangle 8"
+                                    StrokeThickness="1">
+                                    <Button
+                                        BackgroundColor="Transparent"
+                                        Clicked="OnSetAdminClicked"
+                                        CommandParameter="{Binding .}"
+                                        FontAttributes="Bold"
+                                        FontSize="11"
+                                        HeightRequest="38"
+                                        Text="🛡️ Admin"
+                                        TextColor="#c9a84c" />
+                                </Border>
+
+                                <!--  Already admin (disabled)  -->
+                                <Border
+                                    Grid.Column="1"
+                                    Padding="0"
+                                    BackgroundColor="#131d2e"
+                                    IsVisible="{Binding IsAdmin}"
+                                    Stroke="#1e2d45"
+                                    StrokeShape="RoundRectangle 8"
+                                    StrokeThickness="1">
+                                    <Button
+                                        BackgroundColor="Transparent"
+                                        FontAttributes="Bold"
+                                        FontSize="11"
+                                        HeightRequest="38"
+                                        IsEnabled="False"
+                                        Text="🛡️ Is Admin"
+                                        TextColor="#2e4060" />
+                                </Border>
+
+                                <!--  Delete  -->
+                                <Border
+                                    Grid.Column="2"
+                                    Padding="0"
+                                    BackgroundColor="#1f0f0f"
+                                    Stroke="#4a1515"
+                                    StrokeShape="RoundRectangle 8"
+                                    StrokeThickness="1">
+                                    <Button
+                                        BackgroundColor="Transparent"
+                                        Clicked="OnDeleteClicked"
+                                        CommandParameter="{Binding .}"
+                                        FontAttributes="Bold"
+                                        FontSize="11"
+                                        HeightRequest="38"
+                                        Text="🗑️ Delete"
+                                        TextColor="#e05555" />
+                                </Border>
+
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

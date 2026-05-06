@@ -1,0 +1,24 @@
+<Shell
+    x:Class="BanknotopiaFirebase.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:BanknotopiaFirebase.Views"
+    Title="BanknotopiaFirebase"
+    Shell.FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <Tab Title="Home" Icon="home.png">
+            <ShellContent ContentTemplate="{DataTemplate pages:HomeFragment}" Route="MainPage" />
+        </Tab>
+        <Tab Title="Search" Icon="search.png">
+            <ShellContent ContentTemplate="{DataTemplate pages:SearchFragment}" Route="SearchFragment" />
+        </Tab>
+        <Tab Title="Add" Icon="more.png">
+            <ShellContent ContentTemplate="{DataTemplate pages:AddFragment}" Route="AddFragment" />
+        </Tab>
+        <Tab Title="Profile" Icon="account.png">
+            <ShellContent ContentTemplate="{DataTemplate pages:ProfileFragment}" Route="ProfileFragment" />
+        </Tab>
+    </TabBar>
+
+</Shell>

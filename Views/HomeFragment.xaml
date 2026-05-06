@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BanknotopiaFirebase.Views.HomeFragment"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:BanknotopiaFirebase.Converters"
+    xmlns:models="clr-namespace:BanknotopiaFirebase.Models"
+    xmlns:vm="clr-namespace:BanknotopiaFirebase.ViewModels"
+    x:DataType="vm:HomeViewModel"
+    BackgroundColor="#0f1623">
+
+    <ContentPage.Resources>
+        <converters:BoolToSelectedColorConverter x:Key="BoolToSelectedColorConverter" />
+
+        <Style x:Key="ContinentBorderStyle" TargetType="Border">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 22" />
+        </Style>
+
+        <Style x:Key="ContinentLabelStyle" TargetType="Label">
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextColor" Value="#4a5568" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+
+        <Style x:Key="ChipBorderStyle" TargetType="Border">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="Stroke" Value="#c9a84c" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+            <Setter Property="BackgroundColor" Value="#1a2235" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <!--  ROW 0 — Welcome header  -->
+        <Grid Grid.Row="0">
+            <BoxView
+                HeightRequest="3"
+                VerticalOptions="Start"
+                Color="#c9a84c" />
+
+            <VerticalStackLayout
+                Padding="20,20,20,16"
+                BackgroundColor="#131d2e"
+                Spacing="4">
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="9"
+                    Text="BANKNOTOPIA"
+                    TextColor="#c9a84c" />
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="22"
+                    Text="{Binding WelcomeMessage}"
+                    TextColor="#f0ece0" />
+
+                <!--<HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                    <BoxView
+                        CornerRadius="4"
+                        HeightRequest="8"
+                        VerticalOptions="Center"
+                        WidthRequest="8"
+                        Color="#c9a84c" />
+                    <Label
+                        FontSize="12"
+                        Text="{Binding BanknoteCountMessage}"
+                        TextColor="#8fa3c8"
+                        VerticalOptions="Center" />
+                </HorizontalStackLayout>-->
+
+            </VerticalStackLayout>
+        </Grid>
+
+        <!--  ROW 1 — Continent tab bar  -->
+        <ScrollView
+            Grid.Row="1"
+            BackgroundColor="#0f1623"
+            HorizontalScrollBarVisibility="Never"
+            Orientation="Horizontal">
+            <HorizontalStackLayout Padding="16,12" Spacing="8">
+
+                <!--  Europe  -->
+                <Border BackgroundColor="{Binding IsEuropeSelected, Converter={StaticResource BoolToSelectedColorConverter}}" Style="{StaticResource ContinentBorderStyle}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectContinentCommand}" CommandParameter="Europe" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Padding="16,10" Spacing="6">
+                        <Label
+                            FontSize="16"
+                            Text="🌍"
+                            VerticalOptions="Center" />
+                        <Label Style="{StaticResource ContinentLabelStyle}" Text="Europe" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!--  Asia  -->
+                <Border BackgroundColor="{Binding IsAsiaSelected, Converter={StaticResource BoolToSelectedColorConverter}}" Style="{StaticResource ContinentBorderStyle}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectContinentCommand}" CommandParameter="Asia" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Padding="16,10" Spacing="6">
+                        <Label
+                            FontSize="16"
+                            Text="🌏"
+                            VerticalOptions="Center" />
+                        <Label Style="{StaticResource ContinentLabelStyle}" Text="Asia" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!--  Americas  -->
+                <Border BackgroundColor="{Binding IsAmericasSelected, Converter={StaticResource BoolToSelectedColorConverter}}" Style="{StaticResource ContinentBorderStyle}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectContinentCommand}" CommandParameter="Americas" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Padding="16,10" Spacing="6">
+                        <Label
+                            FontSize="16"
+                            Text="🌎"
+                            VerticalOptions="Center" />
+                        <Label Style="{StaticResource ContinentLabelStyle}" Text="Americas" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!--  Africa  -->
+                <Border BackgroundColor="{Binding IsAfricaSelected, Converter={StaticResource BoolToSelectedColorConverter}}" Style="{StaticResource ContinentBorderStyle}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectContinentCommand}" CommandParameter="Africa" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Padding="16,10" Spacing="6">
+                        <Label
+                            FontSize="16"
+                            Text="🌍"
+                            VerticalOptions="Center" />
+                        <Label Style="{StaticResource ContinentLabelStyle}" Text="Africa" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!--  Oceania  -->
+                <Border BackgroundColor="{Binding IsOceaniaSelected, Converter={StaticResource BoolToSelectedColorConverter}}" Style="{StaticResource ContinentBorderStyle}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectContinentCommand}" CommandParameter="Oceania" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Padding="16,10" Spacing="6">
+                        <Label
+                            FontSize="16"
+                            Text="🌏"
+                            VerticalOptions="Center" />
+                        <Label Style="{StaticResource ContinentLabelStyle}" Text="Oceania" />
+                    </HorizontalStackLayout>
+                </Border>
+
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!--  ROW 2 — Country chips  -->
+        <ScrollView
+            Grid.Row="2"
+            BackgroundColor="#0d1520"
+            HorizontalScrollBarVisibility="Never"
+            IsVisible="{Binding HasCountries}"
+            Orientation="Horizontal">
+            <HorizontalStackLayout
+                x:Name="CountryChipsLayout"
+                Padding="16,10"
+                BindableLayout.ItemsSource="{Binding CountriesInContinent}"
+                Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Border Style="{StaticResource ChipBorderStyle}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=SelectCountryCommand}" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Label
+                                Padding="14,7"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                Text="{Binding .}"
+                                TextColor="#c9a84c" />
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <BoxView
+            Grid.Row="2"
+            HeightRequest="1"
+            VerticalOptions="End"
+            Color="#1e2d45" />
+
+        <!--  ROW 3 — Banknote cards  -->
+        <CollectionView
+            Grid.Row="3"
+            BackgroundColor="#0f1623"
+            ItemsSource="{Binding Banknotes}">
+
+            <CollectionView.EmptyViewTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout
+                        HorizontalOptions="Center"
+                        Spacing="10"
+                        VerticalOptions="Center">
+                        <Label
+                            FontSize="40"
+                            HorizontalOptions="Center"
+                            Text="🏦" />
+                        <Label
+                            FontSize="14"
+                            HorizontalOptions="Center"
+                            Text="No banknotes match the current filter."
+                            TextColor="#4a5568" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.EmptyViewTemplate>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Banknote">
+                    <Border
+                        Margin="14,8"
+                        Padding="0"
+                        BackgroundColor="#131d2e"
+                        Stroke="#1e2d45"
+                        StrokeShape="RoundRectangle 14"
+                        StrokeThickness="1">
+
+                        <Grid ColumnDefinitions="90,*,Auto" ColumnSpacing="0">
+
+                            <!--  Image panel  -->
+                            <Border
+                                Grid.Column="0"
+                                Padding="0"
+                                BackgroundColor="#0d1520"
+                                StrokeShape="RoundRectangle 14,0,0,14"
+                                StrokeThickness="0">
+                                <Image
+                                    Aspect="AspectFill"
+                                    HeightRequest="80"
+                                    Source="{Binding PicUrl1}"
+                                    WidthRequest="90" />
+                            </Border>
+
+                            <!--  Info  -->
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Padding="14,14,8,14"
+                                Spacing="5"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    LineBreakMode="TailTruncation"
+                                    MaxLines="1"
+                                    Text="{Binding Name}"
+                                    TextColor="#2d3748" />
+
+                                <Label FontSize="12" TextColor="#4a5568">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Country}" />
+                                            <Span Text="  ·  " />
+                                            <Span Text="{Binding Year}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <Border
+                                    Padding="0"
+                                    BackgroundColor="#1a1f2e"
+                                    HorizontalOptions="Start"
+                                    Stroke="#2a3550"
+                                    StrokeShape="RoundRectangle 10"
+                                    StrokeThickness="1">
+                                    <Label Padding="10,4" FontSize="12">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="💰 " />
+                                                <Span
+                                                    FontAttributes="Bold"
+                                                    Text="{Binding Value}"
+                                                    TextColor="#8fa3c8" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </Border>
+
+                            </VerticalStackLayout>
+
+                            <!--  Details button panel  -->
+                            <Border
+                                Grid.Column="2"
+                                Padding="0"
+                                BackgroundColor="#1a2742"
+                                HorizontalOptions="End"
+                                StrokeShape="RoundRectangle 0,14,14,0"
+                                StrokeThickness="0"
+                                WidthRequest="68">
+                                <Button
+                                    BackgroundColor="Transparent"
+                                    Clicked="OnDetailsClicked"
+                                    CommandParameter="{Binding .}"
+                                    FontAttributes="Bold"
+                                    FontSize="11"
+                                    HeightRequest="80"
+                                    Text="🔍&#10;Details"
+                                    TextColor="#c9a84c"
+                                    VerticalOptions="Fill"
+                                    WidthRequest="68" />
+                            </Border>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!--  Loading overlay  -->
+        <Grid
+            Grid.RowSpan="4"
+            BackgroundColor="#CC0d1520"
+            IsVisible="{Binding IsBusy}">
+            <VerticalStackLayout
+                HorizontalOptions="Center"
+                Spacing="14"
+                VerticalOptions="Center">
+                <ActivityIndicator
+                    HorizontalOptions="Center"
+                    IsRunning="{Binding IsBusy}"
+                    Color="#c9a84c" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="12"
+                    HorizontalOptions="Center"
+                    Text="LOADING"
+                    TextColor="#c9a84c" />
+            </VerticalStackLayout>
+        </Grid>
+
+    </Grid>
+</ContentPage>

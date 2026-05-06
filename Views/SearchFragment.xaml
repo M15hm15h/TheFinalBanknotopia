@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BanknotopiaFirebase.Views.SearchFragment"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:BanknotopiaFirebase.Models"
+    xmlns:vm="clr-namespace:BanknotopiaFirebase.ViewModels"
+    x:DataType="vm:SearchViewModel"
+    BackgroundColor="#0a0f1a">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!--  ROW 0 — Header + Filters  -->
+        <Grid Grid.Row="0">
+
+            <BoxView
+                HeightRequest="2"
+                VerticalOptions="Start"
+                Color="#c9a84c" />
+
+            <VerticalStackLayout
+                Padding="22,24,22,22"
+                BackgroundColor="#0f1623"
+                Spacing="16">
+
+                <!--  Title block  -->
+                <VerticalStackLayout Spacing="2">
+                    <Label
+                        CharacterSpacing="4"
+                        FontAttributes="Bold"
+                        FontSize="9"
+                        Text="BANKNOTOPIA"
+                        TextColor="#c9a84c" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="24"
+                        Text="Search Collection"
+                        TextColor="White" />
+                    <Label
+                        FontSize="12"
+                        Text="Browse banknotes by continent, country or year"
+                        TextColor="#4a6080" />
+                </VerticalStackLayout>
+
+                <!--  Divider  -->
+                <BoxView
+                    HeightRequest="1"
+                    Opacity="0.15"
+                    Color="#c9a84c" />
+
+                <!--  Admin: User Picker  -->
+                <VerticalStackLayout IsVisible="{Binding IsAdmin}" Spacing="6">
+                    <Label
+                        CharacterSpacing="2"
+                        FontAttributes="Bold"
+                        FontSize="9"
+                        Text="FILTER BY USER"
+                        TextColor="#c9a84c" />
+                    <Border
+                        Padding="14,4"
+                        BackgroundColor="#131d2e"
+                        Stroke="#c9a84c"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="1">
+                        <Picker
+                            Title="Select a user..."
+                            FontSize="13"
+                            ItemsSource="{Binding UserDisplayNames}"
+                            SelectedItem="{Binding SelectedUserDisplayName}"
+                            TextColor="DarkBlue"
+                            TitleColor="#3a5068" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!--  Continent Picker  -->
+                <VerticalStackLayout Spacing="6">
+                    <Label
+                        CharacterSpacing="2"
+                        FontAttributes="Bold"
+                        FontSize="9"
+                        Text="CONTINENT"
+                        TextColor="#8fa3c8" />
+                    <Border
+                        Padding="14,4"
+                        BackgroundColor="#131d2e"
+                        Stroke="#1e2d45"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="1">
+                        <Picker
+                            Title="Select a continent..."
+                            FontSize="13"
+                            ItemsSource="{Binding Continents}"
+                            SelectedItem="{Binding SelectedContinent}"
+                            TextColor="#c9a84c"
+                            TitleColor="#3a5068" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!--  Country Picker  -->
+                <VerticalStackLayout Spacing="6">
+                    <Label
+                        CharacterSpacing="2"
+                        FontAttributes="Bold"
+                        FontSize="9"
+                        Text="COUNTRY"
+                        TextColor="#8fa3c8" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Border
+                            Grid.Column="0"
+                            Padding="14,4"
+                            BackgroundColor="#131d2e"
+                            Stroke="#1e2d45"
+                            StrokeShape="RoundRectangle 10"
+                            StrokeThickness="1">
+                            <Picker
+                                Title="Select a country..."
+                                FontSize="13"
+                                IsEnabled="{Binding HasSelectedContinent}"
+                                ItemsSource="{Binding Countries}"
+                                SelectedItem="{Binding SelectedCountry}"
+                                TextColor="#c9a84c"
+                                TitleColor="#3a5068" />
+                        </Border>
+                        <Border
+                            Grid.Column="1"
+                            Padding="14,10"
+                            BackgroundColor="#1f0f0f"
+                            IsVisible="{Binding HasSelectedCountry}"
+                            Stroke="#4a1515"
+                            StrokeShape="RoundRectangle 10"
+                            StrokeThickness="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ClearCommand}" />
+                            </Border.GestureRecognizers>
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                Text="✕ Clear"
+                                TextColor="#e05555"
+                                VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!--  Year Filter  -->
+                <VerticalStackLayout Spacing="6">
+                    <Label
+                        CharacterSpacing="2"
+                        FontAttributes="Bold"
+                        FontSize="9"
+                        Text="YEAR  (1000 – 2026)"
+                        TextColor="#8fa3c8" />
+                    <Border
+                        Padding="14,6"
+                        BackgroundColor="#131d2e"
+                        Stroke="#1e2d45"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="1">
+                        <Entry
+                            FontSize="13"
+                            Keyboard="Numeric"
+                            MaxLength="4"
+                            Placeholder="e.g. 1985"
+                            PlaceholderColor="#3a5068"
+                            Text="{Binding YearInput}"
+                            TextColor="Red" />
+                    </Border>
+                    <Label
+                        Margin="4,0,0,0"
+                        FontSize="11"
+                        IsVisible="{Binding HasYearError}"
+                        Text="{Binding YearValidationMessage}"
+                        TextColor="#e05555" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </Grid>
+
+        <!--  ROW 1 — Results header strip  -->
+        <Grid
+            Grid.Row="1"
+            BackgroundColor="#0a0f1a"
+            IsVisible="{Binding HasSelectedCountry}">
+            <BoxView HeightRequest="1" Color="#1e2d45" />
+            <HorizontalStackLayout
+                Padding="18,10"
+                Spacing="10"
+                VerticalOptions="Center">
+                <BoxView
+                    CornerRadius="3"
+                    HeightRequest="6"
+                    VerticalOptions="Center"
+                    WidthRequest="6"
+                    Color="#c9a84c" />
+                <Label
+                    CharacterSpacing="1"
+                    FontAttributes="Bold"
+                    FontSize="11"
+                    Text="{Binding ResultsHeader}"
+                    TextColor="#c9a84c"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <BoxView
+                HeightRequest="1"
+                VerticalOptions="End"
+                Color="#1e2d45" />
+        </Grid>
+
+        <!--  ROW 2 — States  -->
+        <Grid Grid.Row="2" BackgroundColor="#0a0f1a">
+
+            <!--  State 1: no filter  -->
+            <VerticalStackLayout
+                HorizontalOptions="Center"
+                IsVisible="{Binding ShowNoFilterMessage}"
+                Spacing="12"
+                VerticalOptions="Center">
+                <Label
+                    FontSize="56"
+                    HorizontalOptions="Center"
+                    Text="🏛️" />
+                <Label
+                    CharacterSpacing="1"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HorizontalOptions="Center"
+                    Text="SELECT A FILTER"
+                    TextColor="#c9a84c" />
+                <Label
+                    FontSize="13"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Text="Choose a country or enter a year&#10;to browse the collection"
+                    TextColor="#2e4060" />
+            </VerticalStackLayout>
+
+            <!--  State 2: no results  -->
+            <VerticalStackLayout
+                HorizontalOptions="Center"
+                IsVisible="{Binding ShowEmptyMessage}"
+                Spacing="12"
+                VerticalOptions="Center">
+                <Label
+                    FontSize="56"
+                    HorizontalOptions="Center"
+                    Text="🔍" />
+                <Label
+                    CharacterSpacing="1"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HorizontalOptions="Center"
+                    Text="NO RESULTS FOUND"
+                    TextColor="#c9a84c" />
+                <Label
+                    FontSize="13"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Text="No banknotes match your search yet"
+                    TextColor="#2e4060" />
+            </VerticalStackLayout>
+
+            <!--  State 3: results  -->
+            <CollectionView IsVisible="{Binding HasResults}" ItemsSource="{Binding Results}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Banknote">
+                        <Border
+                            Margin="14,7"
+                            Padding="0"
+                            BackgroundColor="#0f1623"
+                            Stroke="#1a2840"
+                            StrokeShape="RoundRectangle 16"
+                            StrokeThickness="1">
+
+                            <Grid ColumnDefinitions="86,*,64,64" ColumnSpacing="0">
+
+                                <!--  Image panel  -->
+                                <Border
+                                    Grid.Column="0"
+                                    Padding="0"
+                                    BackgroundColor="#090d14"
+                                    StrokeShape="RoundRectangle 16,0,0,16"
+                                    StrokeThickness="0">
+                                    <Image
+                                        Aspect="AspectFill"
+                                        HeightRequest="80"
+                                        Source="{Binding PicUrl1}"
+                                        WidthRequest="86" />
+                                </Border>
+
+                                <!--  Info  -->
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    Padding="14,12,8,12"
+                                    Spacing="5"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="14"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="1"
+                                        Text="{Binding Name}"
+                                        TextColor="DarkBlue" />
+
+                                    <Label FontSize="11" TextColor="#4a6080">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding Country}" />
+                                                <Span Text="  ·  " />
+                                                <Span Text="{Binding Year}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <Border
+                                        Padding="0"
+                                        BackgroundColor="#0d1520"
+                                        HorizontalOptions="Start"
+                                        Stroke="#1e2d45"
+                                        StrokeShape="RoundRectangle 8"
+                                        StrokeThickness="1">
+                                        <Label Padding="8,3" FontSize="11">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="💰 " />
+                                                    <Span
+                                                        FontAttributes="Bold"
+                                                        Text="{Binding Value}"
+                                                        TextColor="#c9a84c" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                    </Border>
+
+                                </VerticalStackLayout>
+
+                                <!--  Details button  -->
+                                <Border
+                                    Grid.Column="2"
+                                    Padding="0"
+                                    BackgroundColor="#111e33"
+                                    StrokeThickness="0">
+                                    <Button
+                                        BackgroundColor="Transparent"
+                                        Clicked="OnDetailsClicked"
+                                        CommandParameter="{Binding .}"
+                                        FontAttributes="Bold"
+                                        FontSize="10"
+                                        HeightRequest="80"
+                                        Text="🔍&#10;Details"
+                                        TextColor="#c9a84c"
+                                        VerticalOptions="Fill"
+                                        WidthRequest="64" />
+                                </Border>
+
+                                <!--  Contact button  -->
+                                <Border
+                                    Grid.Column="3"
+                                    Padding="0"
+                                    BackgroundColor="#0f1f0f"
+                                    StrokeShape="RoundRectangle 0,16,16,0"
+                                    StrokeThickness="0">
+                                    <Button
+                                        BackgroundColor="Transparent"
+                                        Clicked="OnContactClicked"
+                                        CommandParameter="{Binding .}"
+                                        FontAttributes="Bold"
+                                        FontSize="10"
+                                        HeightRequest="80"
+                                        Text="📞&#10;Contact"
+                                        TextColor="#5ab85a"
+                                        VerticalOptions="Fill"
+                                        WidthRequest="64" />
+                                </Border>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+    </Grid>
+</ContentPage>

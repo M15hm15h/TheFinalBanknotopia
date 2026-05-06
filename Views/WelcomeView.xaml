@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BanknotopiaFirebase.Views.WelcomeView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BanknotopiaFirebase.ViewModels"
+    Title="Banknotopia"
+    x:DataType="vm:WelcomeViewModel"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Background>
+        <SolidColorBrush Color="#1a0e00" />
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="*, Auto">
+
+        <!--  MAIN CONTENT  -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="36,80,36,32" Spacing="0">
+
+                <!--  ── MONOGRAM ──  -->
+                <Label
+                    Margin="0,0,0,2"
+                    FontSize="52"
+                    HorizontalTextAlignment="Center"
+                    Text="💵"
+                    VerticalOptions="Center" />
+
+                <!--  thin gold line under emoji  -->
+                <BoxView
+                    Margin="100,8,100,28"
+                    HeightRequest="1"
+                    Opacity="0.5"
+                    Color="#D4AF37" />
+
+                <!--  ── WELCOME TO ──  -->
+                <Label
+                    Margin="0,0,0,6"
+                    CharacterSpacing="6"
+                    FontSize="10"
+                    HorizontalTextAlignment="Center"
+                    Text="WELCOME TO"
+                    TextColor="#A0845C" />
+
+                <!--  ── APP NAME ──  -->
+                <Label
+                    Margin="0,0,0,6"
+                    CharacterSpacing="3"
+                    FontAttributes="Bold"
+                    FontSize="30"
+                    HorizontalTextAlignment="Center"
+                    Text="BANKNOTOPIA"
+                    TextColor="#D4AF37" />
+
+                <!--  ── TAGLINE ──  -->
+                <Label
+                    Margin="0,0,0,0"
+                    CharacterSpacing="5"
+                    FontSize="9"
+                    HorizontalTextAlignment="Center"
+                    Text="AN UTOPIA OF BANKNOTES"
+                    TextColor="#6b5030" />
+
+                <!--  ornament row  -->
+                <Grid
+                    Margin="0,20,0,28"
+                    ColumnDefinitions="*,Auto,Auto,Auto,*"
+                    HorizontalOptions="Center"
+                    WidthRequest="200">
+                    <BoxView
+                        Grid.Column="0"
+                        HeightRequest="1"
+                        Opacity="0.35"
+                        VerticalOptions="Center"
+                        Color="#D4AF37" />
+                    <Label
+                        Grid.Column="1"
+                        Margin="6,0"
+                        FontSize="10"
+                        Opacity="0.6"
+                        Text="◆"
+                        TextColor="#D4AF37"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Column="2"
+                        Margin="0,0"
+                        FontSize="14"
+                        Opacity="0.8"
+                        Text="✦"
+                        TextColor="#D4AF37"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Column="3"
+                        Margin="6,0"
+                        FontSize="10"
+                        Opacity="0.6"
+                        Text="◆"
+                        TextColor="#D4AF37"
+                        VerticalOptions="Center" />
+                    <BoxView
+                        Grid.Column="4"
+                        HeightRequest="1"
+                        Opacity="0.35"
+                        VerticalOptions="Center"
+                        Color="#D4AF37" />
+                </Grid>
+
+                <!--  ── DESCRIPTION ──  -->
+                <Label
+                    Margin="20,0,20,52"
+                    FontSize="13"
+                    HorizontalTextAlignment="Center"
+                    LineHeight="1.7"
+                    Text="Your personal registry for rare,&#10;historic &amp; collectible banknotes."
+                    TextColor="#7a6040" />
+
+                <!--  ── SIGN IN (filled) ──  -->
+                <Button
+                    Margin="0,0,0,14"
+                    BackgroundColor="#D4AF37"
+                    CharacterSpacing="3"
+                    Command="{Binding GoToSignInCommand}"
+                    CornerRadius="4"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    HeightRequest="52"
+                    HorizontalOptions="Fill"
+                    Text="CONTINUE"
+                    TextColor="#1a0e00" />
+
+
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!--  ── FOOTER ──  -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            Padding="0,12,0,24"
+            HorizontalOptions="Center"
+            Spacing="8">
+
+            <BoxView
+                Margin="80,0"
+                HeightRequest="1"
+                Opacity="0.2"
+                Color="#D4AF37" />
+
+            <Label
+                CharacterSpacing="3"
+                FontSize="8"
+                HorizontalTextAlignment="Center"
+                Opacity="0.3"
+                Text="BY MICHAEL MARGULYAN"
+                TextColor="#D4AF37" />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>
